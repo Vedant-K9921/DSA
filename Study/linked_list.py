@@ -118,6 +118,23 @@ class LinkedList:
 
         self.head = prev
 
+    # delete_key
+    def delete(self, key):
+        if self.head is None:
+            return None
+        if self.head.data == key:
+            removed = self.head.data
+            self.head = self.head.next
+            return removed
+        current = self.head
+        while current.next and current.next.data != key:
+            current = current.next
+        if current.next:
+            removed = current.next.data
+            current.next = current.next.next
+            return removed
+        return None
+
 
 # Main program
 ll = LinkedList()
@@ -139,6 +156,10 @@ ll.display()
 
 print("Search 20:")
 ll.search(20)
+
+print("Delete by key:")
+ll.delete(20)
+ll.display()
 
 print("Delete beginning:")
 ll.delete_beginning()
